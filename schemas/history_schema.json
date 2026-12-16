@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Agent History Log",
+  "description": "Schema padrão para registro estruturado de ações executadas por agentes de IA",
+  "type": "object",
+  "properties": {
+    "agent": {
+      "type": "string",
+      "description": "Identificação e papel do agente responsável (ex: Agente 1 - Arquiteto, Tech Lead Backend)"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data e hora de geração do registro no formato ISO 8601"
+    },
+    "architect_reason": {
+      "type": "string",
+      "description": "Objetivo estratégico ou de negócio da tarefa recebida"
+    },
+    "technical_reason": {
+      "type": "string",
+      "description": "Detalhamento técnico do que foi projetado, corrigido ou implementado e validado"
+    },
+    "files_changed": {
+      "type": "array",
+      "description": "Lista de arquivos criados, alterados ou removidos",
+      "items": {
+        "type": "string"
+      }
+    },
+    "production_safe": {
+      "type": "boolean",
+      "description": "Indica se a entrega preserva compatibilidade e integridade em produção"
+    },
+    "data_migration_notes": {
+      "type": "string",
+      "description": "Notas sobre migração de dados/schema ou 'N/A' quando não aplicável"
+    }
+  },
+  "required": [
+    "agent",
+    "timestamp",
+    "architect_reason",
+    "technical_reason",
+    "files_changed",
+    "production_safe"
+  ]
+}
